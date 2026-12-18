@@ -1,0 +1,20 @@
+# Rust build outputs
+target/
+**/target/
+
+# Node deps & build outputs
+node_modules/
+**/node_modules/
+dist/
+
+# Runtime data
+.webview2/
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Local env
+.env
+.env.*

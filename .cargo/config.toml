@@ -1,0 +1,4 @@
+# Windows MSVC：用工具链自带的 rust-lld 替代 link.exe，加速链接。
+# rust-lld.exe 在该 target 下使用 MSVC 链接风格。
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"

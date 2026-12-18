@@ -1,0 +1,9 @@
+[package]
+name = "cloud-pxl-compose"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+cloud-pxl-core = { path = "../core" }
+cloud-pxl-doc = { path = "../doc" }

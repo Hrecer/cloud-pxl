@@ -1,0 +1,30 @@
+[package]
+name = "cloud-pxl-desktop"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name = "cloud-pxl"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# 只启用 WebView 核心（wry）；关闭默认 feature：compression（前端仅 300KB，无需资源压缩）、
+# common-controls-v6（不用原生菜单）、dynamic-acl（仅静态 capabilities）、x11/dbus（Windows 目标）。
+tauri = { version = "2", default-features = false, features = ["wry"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+cloud-pxl-core = { path = "../crates/core" }
+cloud-pxl-doc = { path = "../crates/doc" }
+cloud-pxl-edit = { path = "../crates/edit" }
+cloud-pxl-compose = { path = "../crates/compose" }
+cloud-pxl-app = { path = "../crates/app" }
+
+[lib]
+name = "cloud_pxl_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]

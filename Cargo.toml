@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "src-tauri"]
+
+# 开发期：不产调试信息，显著减小 target 体积并加快链接；保留增量编译。
+[profile.dev]
+opt-level = 0
+debug = 0
+incremental = true
+split-debuginfo = "off"
+
+# 发布期：体积优先，产出更小的绿色单文件 EXE。
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
